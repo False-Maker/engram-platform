@@ -1,0 +1,14 @@
+{
+  "name": "@engram/app-admin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deprecated placeholder. Gateway /admin is the supported operator surface.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "dev": "echo 'Deprecated: use the Gateway /admin operator surface.'"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "tsBuildInfoFile": "./dist/.tsbuildinfo"
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.d.ts"
+  ],
+  "references": [
+    {
+      "path": "../../packages/shared-types"
+    },
+    {
+      "path": "../../core/artifacts"
+    },
+    {
+      "path": "../../core/execution"
+    },
+    {
+      "path": "../../core/learning"
+    },
+    {
+      "path": "../../core/memory"
+    },
+    {
+      "path": "../../core/models"
+    },
+    {
+      "path": "../../core/orchestration"
+    },
+    {
+      "path": "../../core/platform"
+    },
+    {
+      "path": "../../core/policies"
+    },
+    {
+      "path": "../../core/routing"
+    },
+    {
+      "path": "../../core/sandbox"
+    },
+    {
+      "path": "../../core/sessions"
+    },
+    {
+      "path": "../../core/skills"
+    },
+    {
+      "path": "../../core/tools"
+    },
+    {
+      "path": "../../core/workspace"
+    },
+    {
+      "path": "../../adapters/acp"
+    },
+    {
+      "path": "../../adapters/channels/hermes"
+    },
+    {
+      "path": "../../adapters/llm-anthropic"
+    },
+    {
+      "path": "../../services/memory-graph"
+    },
+    {
+      "path": "../../services/gateway-hermes"
+    },
+    {
+      "path": "../../services/platform-state-local"
+    },
+    {
+      "path": "../../services/platform-state-sqlite"
+    },
+    {
+      "path": "../../services/execution-opencode"
+    },
+    {
+      "path": "../../services/cron"
+    }
+  ]
+}

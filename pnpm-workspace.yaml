@@ -1,0 +1,8 @@
+packages:
+  - "apps/*"
+  - "core/*"
+  - "adapters/*"
+  - "adapters/channels/*"
+  - "adapters/execution/*"
+  - "services/*"
+  - "packages/*"

@@ -1,0 +1,25 @@
+{
+  "name": "@engram/service-execution-opencode",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@engram/adapter-execution-opencode": "workspace:*",
+    "@engram/shared-types": "workspace:*",
+    "@hono/zod-validator": "0.7.6",
+    "hono": "4.12.9",
+    "zod": "^4.1.12"
+  }
+}

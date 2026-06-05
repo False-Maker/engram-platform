@@ -1,0 +1,45 @@
+FROM node:22-slim AS node-runtime
+
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HERMES_HOME=/data/hermes \
+    HERMES_QUIET=1 \
+    API_SERVER_ENABLED=true \
+    API_SERVER_HOST=0.0.0.0 \
+    API_SERVER_PORT=8100
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+      build-essential \
+      ca-certificates \
+      ffmpeg \
+      gcc \
+      git \
+      libffi-dev \
+      ripgrep && \
+    rm -rf /var/lib/apt/lists/*
+
+# Reuse the official Node distribution instead of Debian's npm dependency tree.
+COPY --from=node-runtime /usr/local/bin/ /usr/local/bin/
+COPY --from=node-runtime /usr/local/lib/node_modules/ /usr/local/lib/node_modules/
+
+RUN node --version && npm --version
+
+WORKDIR /app
+COPY runtime/ ./runtime/
+
+WORKDIR /app/runtime
+
+RUN pip install --no-cache-dir -e ".[messaging]" && \
+    npm install --prefer-offline --no-audit && \
+    if [ -f scripts/whatsapp-bridge/package.json ]; then \
+      cd scripts/whatsapp-bridge && npm install --prefer-offline --no-audit; \
+    fi
+
+VOLUME ["/data/hermes"]
+
+EXPOSE 8100
+
+CMD ["python3", "-m", "gateway.run"]

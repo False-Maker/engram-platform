@@ -1,0 +1,24 @@
+{
+  "name": "@engram/service-gateway-hermes",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "description": "Hermes multi-channel messaging gateway (Python service)",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "runtime:run": "PYTHONPATH=./runtime python3 -m gateway.run",
+    "runtime:py-compile": "python3 -m compileall -q runtime"
+  },
+  "dependencies": {
+    "@engram/shared-types": "workspace:*"
+  }
+}

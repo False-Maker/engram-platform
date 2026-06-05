@@ -1,0 +1,53 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "composite": true,
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "tsBuildInfoFile": "./dist/.tsbuildinfo"
+  },
+  "include": [
+    "src/**/*.ts"
+  ],
+  "references": [
+    {
+      "path": "../../packages/shared-types"
+    },
+    {
+      "path": "../../core/artifacts"
+    },
+    {
+      "path": "../../core/execution"
+    },
+    {
+      "path": "../../core/memory"
+    },
+    {
+      "path": "../../core/learning"
+    },
+    {
+      "path": "../../core/orchestration"
+    },
+    {
+      "path": "../../core/routing"
+    },
+    {
+      "path": "../../core/sessions"
+    },
+    {
+      "path": "../../core/workspace"
+    },
+    {
+      "path": "../../core/skills"
+    },
+    {
+      "path": "../../core/tools"
+    },
+    {
+      "path": "../../core/models"
+    },
+    {
+      "path": "../../core/policies"
+    }
+  ]
+}

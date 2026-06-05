@@ -1,0 +1,43 @@
+{
+  "name": "engram-platform",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "license": "Apache-2.0",
+  "bin": {
+    "engram-platform": "./bin/engram-platform.js",
+    "engram": "./bin/engram-platform.js"
+  },
+  "description": "Unified AI agent platform for gateway routing, orchestration, execution, memory, and channel runtimes.",
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "verify:mainline": "node ./scripts/mainline-verify.mjs",
+    "verify:mainline:fast": "node ./scripts/mainline-verify.mjs --skip-typecheck",
+    "inspect:platform": "pnpm --filter @engram/app-gateway inspect:platform",
+    "serve:diagnostics": "pnpm --filter @engram/app-gateway serve:diagnostics",
+    "verify:admin-page": "pnpm --filter @engram/app-gateway verify:admin-page",
+    "verify:diagnostic-api": "pnpm --filter @engram/app-gateway verify:diagnostic-api",
+    "verify:gateway-hermes": "pnpm --filter @engram/app-gateway verify:gateway-hermes",
+    "verify:gateway-api": "pnpm --filter @engram/app-gateway verify:gateway-api",
+    "verify:installation-release": "pnpm --filter @engram/app-gateway verify:installation-release",
+    "verify:persistent-state": "pnpm --filter @engram/app-gateway verify:persistent-state",
+    "benchmark": "node scripts/benchmark.mjs",
+    "cli": "node ./bin/engram-platform.js",
+    "cli:link-global": "pnpm link --global",
+    "install:standalone": "bash ./scripts/install.sh",
+    "uninstall:standalone": "bash ./scripts/uninstall.sh",
+    "smoke:memory-graph": "pnpm --filter @engram/app-gateway smoke:memory-graph"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@vitest/coverage-v8": "^4.1.4",
+    "jsdom": "^29.0.2",
+    "playwright": "^1.59.1",
+    "typescript": "^5.6.3",
+    "vitest": "^4.1.4"
+  }
+}

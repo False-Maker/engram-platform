@@ -1,0 +1,181 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@engram/shared-types": [
+        "./packages/shared-types/src/index.ts"
+      ],
+      "@engram/core-execution": [
+        "./core/execution/src/index.ts"
+      ],
+      "@engram/core-artifacts": [
+        "./core/artifacts/src/index.ts"
+      ],
+      "@engram/core-memory": [
+        "./core/memory/src/index.ts"
+      ],
+      "@engram/core-learning": [
+        "./core/learning/src/index.ts"
+      ],
+      "@engram/core-orchestration": [
+        "./core/orchestration/src/index.ts"
+      ],
+      "@engram/core-platform": [
+        "./core/platform/src/index.ts"
+      ],
+      "@engram/core-routing": [
+        "./core/routing/src/index.ts"
+      ],
+      "@engram/core-sessions": [
+        "./core/sessions/src/index.ts"
+      ],
+      "@engram/core-tools": [
+        "./core/tools/src/index.ts"
+      ],
+      "@engram/core-skills": [
+        "./core/skills/src/index.ts"
+      ],
+      "@engram/core-sandbox": [
+        "./core/sandbox/src/index.ts"
+      ],
+      "@engram/core-models": [
+        "./core/models/src/index.ts"
+      ],
+      "@engram/core-policies": [
+        "./core/policies/src/index.ts"
+      ],
+      "@engram/service-execution-opencode": [
+        "./services/execution-opencode/src/index.ts"
+      ],
+      "@engram/core-workspace": [
+        "./core/workspace/src/index.ts"
+      ],
+      "@engram/adapter-execution-opencode": [
+        "./adapters/execution/opencode/src/index.ts"
+      ],
+      "@engram/adapter-llm-anthropic": [
+        "./adapters/llm-anthropic/src/index.ts"
+      ],
+      "@engram/adapter-memory-graph": [
+        "./adapters/memory-graph/src/index.ts"
+      ],
+      "@engram/adapter-channels-hermes": [
+        "./adapters/channels/hermes/src/index.ts"
+      ],
+      "@engram/adapter-acp": [
+        "./adapters/acp/src/index.ts"
+      ],
+      "@engram/service-memory-graph": [
+        "./services/memory-graph/src/index.ts"
+      ],
+      "@engram/service-gateway-hermes": [
+        "./services/gateway-hermes/src/index.ts"
+      ],
+      "@engram/service-platform-state-local": [
+        "./services/platform-state-local/src/index.ts"
+      ],
+      "@engram/service-platform-state-sqlite": [
+        "./services/platform-state-sqlite/src/index.ts"
+      ],
+      "@engram/service-cron": [
+        "./services/cron/src/index.ts"
+      ]
+    },
+    "strict": true,
+    "declaration": true,
+    "declarationMap": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "exactOptionalPropertyTypes": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/shared-types"
+    },
+    {
+      "path": "./core/artifacts"
+    },
+    {
+      "path": "./core/execution"
+    },
+    {
+      "path": "./core/memory"
+    },
+    {
+      "path": "./core/learning"
+    },
+    {
+      "path": "./core/models"
+    },
+    {
+      "path": "./core/orchestration"
+    },
+    {
+      "path": "./core/platform"
+    },
+    {
+      "path": "./core/policies"
+    },
+    {
+      "path": "./core/routing"
+    },
+    {
+      "path": "./core/sandbox"
+    },
+    {
+      "path": "./core/sessions"
+    },
+    {
+      "path": "./core/skills"
+    },
+    {
+      "path": "./core/tools"
+    },
+    {
+      "path": "./core/workspace"
+    },
+    {
+      "path": "./adapters/acp"
+    },
+    {
+      "path": "./adapters/channels/hermes"
+    },
+    {
+      "path": "./adapters/execution/opencode"
+    },
+    {
+      "path": "./adapters/llm-anthropic"
+    },
+    {
+      "path": "./adapters/memory-graph"
+    },
+    {
+      "path": "./services/memory-graph"
+    },
+    {
+      "path": "./services/platform-state-local"
+    },
+    {
+      "path": "./services/platform-state-sqlite"
+    },
+    {
+      "path": "./services/execution-opencode"
+    },
+    {
+      "path": "./services/gateway-hermes"
+    },
+    {
+      "path": "./apps/gateway"
+    },
+    {
+      "path": "./services/cron"
+    }
+  ]
+}

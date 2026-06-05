@@ -1,0 +1,33 @@
+{
+  "name": "@engram/core-platform",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@engram/core-artifacts": "workspace:*",
+    "@engram/core-execution": "workspace:*",
+    "@engram/core-learning": "workspace:*",
+    "@engram/core-memory": "workspace:*",
+    "@engram/core-orchestration": "workspace:*",
+    "@engram/core-routing": "workspace:*",
+    "@engram/core-sessions": "workspace:*",
+    "@engram/core-workspace": "workspace:*",
+    "@engram/core-skills": "workspace:*",
+    "@engram/core-tools": "workspace:*",
+    "@engram/core-models": "workspace:*",
+    "@engram/core-policies": "workspace:*",
+    "@engram/shared-types": "workspace:*"
+  }
+}

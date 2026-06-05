@@ -1,0 +1,87 @@
+services:
+  hermes-runtime:
+    build:
+      context: ./services/gateway-hermes
+      dockerfile: Dockerfile.runtime
+    ports:
+      - "8100:8100"
+    environment:
+      - HERMES_HOME=/data/hermes
+      - HERMES_QUIET=1
+      - API_SERVER_ENABLED=true
+      - API_SERVER_HOST=0.0.0.0
+      - API_SERVER_PORT=8100
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY:-}
+    volumes:
+      - hermes_home:/data/hermes
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - |
+          import sys, urllib.request
+          try:
+              with urllib.request.urlopen("http://127.0.0.1:8100/health", timeout=5) as response:
+                  sys.exit(0 if response.status == 200 else 1)
+          except Exception:
+              sys.exit(1)
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  gateway:
+    build: .
+    depends_on:
+      hermes-runtime:
+        condition: service_healthy
+    ports:
+      - "3030:3030"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      - ENGRAM_GATEWAY_DEPLOYMENT_MODE=${ENGRAM_GATEWAY_DEPLOYMENT_MODE:-development}
+      - ENGRAM_GATEWAY_DIAGNOSTIC_BOOTSTRAP=${ENGRAM_GATEWAY_DIAGNOSTIC_BOOTSTRAP:-true}
+      - ENGRAM_GATEWAY_AUTH_REQUIRED=${ENGRAM_GATEWAY_AUTH_REQUIRED:-}
+      - ENGRAM_GATEWAY_API_KEY=${ENGRAM_GATEWAY_API_KEY:-}
+      - ENGRAM_GATEWAY_AUTH_HEADER_NAME=${ENGRAM_GATEWAY_AUTH_HEADER_NAME:-}
+      - ENGRAM_GATEWAY_AUTH_PRINCIPALS_JSON=${ENGRAM_GATEWAY_AUTH_PRINCIPALS_JSON:-}
+      - ENGRAM_GATEWAY_STATE_DIR=${ENGRAM_GATEWAY_STATE_DIR:-/app/.engram-platform-state}
+      - ENGRAM_GATEWAY_TASK_CONCURRENCY=${ENGRAM_GATEWAY_TASK_CONCURRENCY:-1}
+      - ENGRAM_GATEWAY_RATE_LIMIT_RPM=${ENGRAM_GATEWAY_RATE_LIMIT_RPM:-}
+      - ENGRAM_GATEWAY_USER_RATE_LIMIT_RPM=${ENGRAM_GATEWAY_USER_RATE_LIMIT_RPM:-}
+      - ENGRAM_PLATFORM_STATE_BACKEND=${ENGRAM_PLATFORM_STATE_BACKEND:-local}
+      - ENGRAM_PLATFORM_STATE_FILE=${ENGRAM_PLATFORM_STATE_FILE:-/app/.engram-platform-state/platform-state.json}
+      - ENGRAM_MEMORY_BACKEND=${ENGRAM_MEMORY_BACKEND:-demo}
+      - ENGRAM_MEMORY_GRAPH_BASE_URL=${ENGRAM_MEMORY_GRAPH_BASE_URL:-}
+      - ENGRAM_MEMORY_GRAPH_VALIDATE_ON_BOOT=${ENGRAM_MEMORY_GRAPH_VALIDATE_ON_BOOT:-false}
+      - ENGRAM_MEMORY_GRAPH_BASIC_USERNAME=${ENGRAM_MEMORY_GRAPH_BASIC_USERNAME:-}
+      - ENGRAM_MEMORY_GRAPH_BASIC_PASSWORD=${ENGRAM_MEMORY_GRAPH_BASIC_PASSWORD:-}
+      - ENGRAM_MEMORY_GRAPH_BEARER_TOKEN=${ENGRAM_MEMORY_GRAPH_BEARER_TOKEN:-}
+      - ENGRAM_MEMORY_GRAPH_BEARER_HEADER_NAME=${ENGRAM_MEMORY_GRAPH_BEARER_HEADER_NAME:-}
+      - ENGRAM_MEMORY_GRAPH_AUTH_HEADER_NAME=${ENGRAM_MEMORY_GRAPH_AUTH_HEADER_NAME:-}
+      - ENGRAM_MEMORY_GRAPH_AUTH_HEADER_VALUE=${ENGRAM_MEMORY_GRAPH_AUTH_HEADER_VALUE:-}
+      - ENGRAM_HERMES_GATEWAY_URL=${ENGRAM_HERMES_GATEWAY_URL:-http://hermes-runtime:8100}
+      - ENGRAM_HERMES_GATEWAY_VALIDATE_ON_BOOT=${ENGRAM_HERMES_GATEWAY_VALIDATE_ON_BOOT:-true}
+      - ENGRAM_HERMES_GATEWAY_PLATFORMS=${ENGRAM_HERMES_GATEWAY_PLATFORMS:-telegram,discord,slack}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+    volumes:
+      - gateway_state:/app/.engram-platform-state
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://localhost:3030/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  gateway_state:
+  hermes_home:

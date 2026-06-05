@@ -1,0 +1,26 @@
+{
+  "name": "@engram/adapter-llm-anthropic",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "@engram/core-orchestration": "workspace:*",
+    "@engram/core-platform": "workspace:*",
+    "@engram/core-sessions": "workspace:*",
+    "@engram/core-tools": "workspace:*",
+    "@engram/shared-types": "workspace:*"
+  }
+}

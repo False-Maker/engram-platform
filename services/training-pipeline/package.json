@@ -1,0 +1,22 @@
+{
+  "name": "@engram/service-training-pipeline",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference-only research package; not part of the application product runtime or mainline verification.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@engram/shared-types": "workspace:*"
+  }
+}
